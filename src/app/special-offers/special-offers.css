@@ -1,0 +1,29 @@
+
+.offers-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.offer-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+  background-color: white;
+}
+
+.offer-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+
+.discount {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+.final-price {
+  color: #355E3B;
+}

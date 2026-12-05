@@ -1,0 +1,20 @@
+<h1>Special Offers</h1>
+<p>Discover our latest discounts and special deals!</p>
+@if (offers.length > 0) {
+  <div class="offers-container">
+    @for (product of (offers | slice:0:6); track product.id) {
+      <div class="offer-card">
+        <img [src]="product.image" [alt]="product.name">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <p>Original Price: {{ product.price | currency:'JOD' }}</p>
+        <p class="discount">Discount:{{ (product.discount / 100) | percent }}</p>
+        <h3 class="final-price"> Final Price: {{ getFinalPrice(product) | currency:'JOD' }} </h3>
+      </div>
+    }
+  </div>
+}
+@else {
+  <p>No special offers available right now!</p>
+}
+

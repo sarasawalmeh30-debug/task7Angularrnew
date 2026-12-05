@@ -1,0 +1,50 @@
+
+<h1>Explore Categories</h1>
+<p>Choose a category to explore our products.</p>
+<div class="categories-container">
+  @for (category of categories; track category) {
+    <button [ngClass]="selectedCategory === category ? 'selected-category' : 'category-button'"(click)="selectCategory(category)">
+      {{ category | titlecase }}
+      <span>({{ getCategoryCount(category) }})</span>
+    </button>
+  }
+</div>
+@if (selectedCategory) {
+  <h2>{{ selectedCategory | titlecase }}</h2>
+  @switch (selectedCategory) {
+    @case ('Laptops') {
+      <p>Explore our latest electronic devices.</p>
+    }
+    @case ('Smartphones') {
+      <p>Explore our latest electronic devices.</p>
+    }
+    @case ('Gaming') {
+      <p>Discover gaming products.</p>
+    }
+    @case ('Accessories') {
+      <p>Find accessories for your devices.</p>
+    }
+    @case ('Home Appliances') {
+      <p>Explore home appliances.</p>
+    }
+  }
+  @if (getCategoryProducts().length > 0) {
+    <div class="products-container">
+      @for (product of getCategoryProducts(); track product.id) {
+        <div class="product-card">
+          <img [src]="product.image" [alt]="product.name">
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <p>Price: {{ product.price }} JD</p>
+        </div>
+      }
+    </div>
+  }
+  @else {
+    <p>No products available in this category.</p>
+  }
+}
+@else {
+  <p>Please select a category to view its products.</p>
+}
+
